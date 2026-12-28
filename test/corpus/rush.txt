@@ -1,0 +1,427 @@
+==========
+git status --short    # command
+==========
+
+git status --short    # command
+
+---
+
+(program
+  (command
+    (command_name)
+    (word)
+    (word))
+  (comment))
+
+==========
+[3, 1, 2].sort
+==========
+
+[3, 1, 2].sort
+
+---
+
+(program
+  (call
+    (array
+      (integer)
+      (integer)
+      (integer))
+    (identifier)))
+
+==========
+count = 5
+==========
+
+count = 5
+
+---
+
+(program
+  (assignment
+    (identifier)
+    (integer)))
+
+==========
+$GREETING = "hello"
+==========
+
+$GREETING = "hello"
+
+---
+
+(program
+  (assignment
+    (global_variable)
+    (string
+      (string_content))))
+
+==========
+echo $GREETING ${name} 'raw' "q"
+==========
+
+echo $GREETING ${name} 'raw' "q"
+
+---
+
+(program
+  (command
+    (command_name)
+    (expansion)
+    (expansion)
+    (raw_string)
+    (shell_string)))
+
+==========
+kernel = `uname`.strip
+==========
+
+kernel = `uname`.strip
+
+---
+
+(program
+  (assignment
+    (identifier)
+    (call
+      (subshell
+        (string_content))
+      (identifier))))
+
+==========
+ls -la > files.txt
+==========
+
+ls -la > files.txt
+
+---
+
+(program
+  (command
+    (command_name)
+    (word)
+    (redirect
+      (redirect_operator)
+      (word))))
+
+==========
+make 2>&1 | less
+==========
+
+make 2>&1 | less
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name)
+      (redirect
+        (redirect_operator)))
+    (identifier)))
+
+==========
+make && ./app
+==========
+
+make && ./app
+
+---
+
+(program
+  (list
+    (identifier)
+    (command
+      (command_name))))
+
+==========
+make || echo failed
+==========
+
+make || echo failed
+
+---
+
+(program
+  (list
+    (identifier)
+    (command
+      (command_name)
+      (word))))
+
+==========
+cd /tmp; ls
+==========
+
+cd /tmp; ls
+
+---
+
+(program
+  (command
+    (command_name)
+    (word))
+  (identifier))
+
+==========
+ls | select { it.end_with?(".rs") } | wc -l
+==========
+
+ls | select { it.end_with?(".rs") } | wc -l
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name))
+    (binary
+      (call
+        (identifier)
+        (block
+          (block_body
+            (call
+              (identifier)
+              (identifier)
+              (argument_list
+                (string
+                  (string_content)))))))
+      (binary
+        (identifier)
+        (identifier)))))
+
+==========
+ls | then { it.count }
+==========
+
+ls | then { it.count }
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name))
+    (identifier)
+    (call
+      (block_body
+        (call
+          (identifier)
+          (identifier))))))
+
+==========
+yes | first(2)
+==========
+
+yes | first(2)
+
+---
+
+(program
+  (pipeline
+    (command
+      (command_name))
+    (call
+      (identifier)
+      (argument_list
+        (integer)))))
+
+==========
+make &
+==========
+
+make &
+
+---
+
+(program
+  (background
+    (command
+      (command_name))))
+
+==========
+env FOO=1 cmd
+==========
+
+env FOO=1 cmd
+
+---
+
+(program
+  (command
+    (command_name)
+    (word)
+    (word)))
+
+==========
+NVIM_APPNAME=x nvim file
+==========
+
+NVIM_APPNAME=x nvim file
+
+---
+
+(program
+  (command
+    (env_assignment)
+    (command_name)
+    (word)))
+
+==========
+def deploy(env, region: "us", force: false)
+==========
+
+def deploy(env, region: "us", force: false)
+  puts "#{env} #{region} #{force}"
+end
+
+---
+
+(program
+  (method
+    (identifier)
+    (method_parameters
+      (identifier)
+      (keyword_parameter
+        (identifier)
+        (string
+          (string_content)))
+      (keyword_parameter
+        (identifier)
+        (false)))
+    (body_statement
+      (call
+        (identifier)
+        (argument_list
+          (string
+            (interpolation
+              (identifier))
+            (string_content)
+            (interpolation
+              (identifier))
+            (string_content)
+            (interpolation
+              (identifier))))))))
+
+==========
+deploy prod --region=eu --force
+==========
+
+deploy prod --region=eu --force
+
+---
+
+(program
+  (command
+    (command_name)
+    (word)
+    (word)
+    (word)))
+
+==========
+for f in Dir["*.log"]; gzip $f; end
+==========
+
+for f in Dir["*.log"]; gzip $f; end
+
+---
+
+(program
+  (for
+    (identifier)
+    (in
+      (element_reference
+        (constant)
+        (string
+          (string_content))))
+    (do
+      (command
+        (command_name)
+        (expansion)))))
+
+==========
+Dir["*.rs"].each { |f| wc -l $f }
+==========
+
+Dir["*.rs"].each { |f| wc -l $f }
+
+---
+
+(program
+  (call
+    (element_reference
+      (constant)
+      (string
+        (string_content)))
+    (identifier)
+    (block
+      (block_parameters
+        (identifier))
+      (block_body
+        (command
+          (command_name)
+          (word)
+          (expansion))))))
+
+==========
+if File.exist?("Cargo.toml")
+==========
+
+if File.exist?("Cargo.toml")
+  cargo build
+end
+
+---
+
+(program
+  (if
+    (call
+      (constant)
+      (identifier)
+      (argument_list
+        (string
+          (string_content))))
+    (then
+      (command
+        (command_name)
+        (word)))))
+
+==========
+x - 1
+==========
+
+x - 1
+
+---
+
+(program
+  (binary
+    (identifier)
+    (integer)))
+
+==========
+attr_reader :x
+==========
+
+attr_reader :x
+
+---
+
+(program
+  (call
+    (identifier)
+    (argument_list
+      (simple_symbol))))
+
+==========
+/usr/bin/printf hi
+==========
+
+/usr/bin/printf hi
+
+---
+
+(program
+  (command
+    (command_name)
+    (word)))

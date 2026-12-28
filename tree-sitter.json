@@ -1,12 +1,33 @@
 {
   "grammars": [
-    { "name": "rush", "camelcase": "Rush", "scope": "source.rush", "path": ".", "file-types": ["rush"] }
+    {
+      "name": "rush",
+      "camelcase": "Rush",
+      "scope": "source.rush",
+      "path": ".",
+      "file-types": [
+        "rsh"
+      ],
+      "highlights": [
+        "node_modules/tree-sitter-ruby/queries/highlights.scm",
+        "queries/highlights.scm"
+      ]
+    }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "MIT",
     "description": "Rush grammar for tree-sitter",
-    "links": { "repository": "https://github.com/tree-sitter/tree-sitter-rush" }
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-rush"
+    }
   },
-  "bindings": { "c": true, "go": false, "node": true, "python": false, "rust": true, "swift": false }
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false
+  }
 }
