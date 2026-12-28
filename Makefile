@@ -1,5 +1,5 @@
 LANGUAGE_NAME := tree-sitter-rush
-HOMEPAGE_URL := https://github.com/tree-sitter/tree-sitter-rush
+HOMEPAGE_URL := https://github.com/kjmcnamara1/tree-sitter-rush
 VERSION := 0.1.0
 DESCRIPTION := Rush grammar for tree-sitter
 

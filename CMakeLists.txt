@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-rush
         VERSION "0.1.0"
         DESCRIPTION "Rush grammar for tree-sitter"
-        HOMEPAGE_URL "https://github.com/tree-sitter/tree-sitter-rush"
+        HOMEPAGE_URL "https://github.com/kjmcnamara1/tree-sitter-rush"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

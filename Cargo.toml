@@ -8,7 +8,7 @@ keywords = [ "incremental", "parsing", "tree-sitter", "rush" ]
 license = "MIT"
 name = "tree-sitter-rush"
 readme = "README.md"
-repository = "https://github.com/tree-sitter/tree-sitter-rush"
+repository = "https://github.com/kjmcnamara1/tree-sitter-rush"
 version = "0.1.0"
 
 build = "bindings/rust/build.rs"

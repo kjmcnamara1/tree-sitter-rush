@@ -19,7 +19,7 @@
     "license": "MIT",
     "description": "Rush grammar for tree-sitter",
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-rush"
+      "repository": "https://github.com/kjmcnamara1/tree-sitter-rush"
     }
   },
   "bindings": {

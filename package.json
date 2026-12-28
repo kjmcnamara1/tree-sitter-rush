@@ -5,7 +5,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tree-sitter/tree-sitter-rush.git"
+    "url": "git+https://github.com/kjmcnamara1/tree-sitter-rush.git"
   },
   "license": "MIT",
   "main": "bindings/node",
