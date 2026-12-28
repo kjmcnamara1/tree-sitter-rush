@@ -52,7 +52,15 @@ export default grammar(ruby, {
 
     background: $ => seq(choice($.command, $.pipeline, $.list), '&'),
 
-    env_assignment: _ => token(prec(1, /[A-Za-z_][A-Za-z0-9_]*=[^\s|&;<>()]*/)),
+    // `NAME=` is one token so a bare command name never lexes as an assignment.
+    env_assignment: $ => seq(
+      field('name', alias(token(prec(1, /[A-Za-z_][A-Za-z0-9_]*=/)), $.env_name)),
+      repeat(field('value', choice(
+        alias(token.immediate(/([^\s|&;<>()'"`$\\]|\\.)+/), $.word),
+        alias($._immediate_expansion, $.expansion),
+        alias($._immediate_string, $.shell_string),
+      ))),
+    ),
 
     command_name: _ => /[^\s|&;<>()'"`$#{}\\]([^\s|&;<>()'"`${}\\]|\\.)*/,
 
@@ -61,13 +69,32 @@ export default grammar(ruby, {
 
     word: _ => token(prec(1, /([^\s|&;<>()'"`$#{}\\]|\\.)([^\s|&;<>()'"`${}\\]|\\.)*/)),
 
-    shell_string: _ => /"([^"\\]|\\.)*"/,
+    shell_string: $ => seq('"', repeat($._string_part), token.immediate('"')),
+
+    _immediate_string: $ => seq(token.immediate('"'), repeat($._string_part), token.immediate('"')),
+
+    // shortcut: a `$` right before the closing quote (`"a$"`) is a parse error; widen string_content if that shows up.
+    _string_part: $ => choice(
+      alias(token.immediate(prec(1, /([^"\\$]|\\.|\$[^A-Za-z_{?"])+/)), $.string_content),
+      alias($._immediate_expansion, $.expansion),
+    ),
 
     raw_string: _ => /'[^']*'/,
 
     expansion: $ => seq('$', choice(
       $._expansion_name,
       seq(token.immediate('{'), $._expansion_name, token.immediate('}')),
+    )),
+
+    _immediate_expansion: $ => seq(alias(token.immediate('$'), '$'), choice(
+      $._expansion_name,
+      seq(token.immediate('{'), $._expansion_name, token.immediate('}')),
+    )),
+
+    // Split so `$` and the name highlight separately; queries pick the env-style ones (see queries/highlights.scm).
+    global_variable: $ => seq('$', alias(
+      token.immediate(/-[a-zA-Z0-9_]|[!@&`'+~=\/\\,;.<>*$?:"]|[0-9]+|[a-zA-Z_][a-zA-Z0-9_]*/),
+      $.variable_name,
     )),
 
     _expansion_name: $ => alias(token.immediate(choice(/[A-Za-z_][A-Za-z0-9_]*/, '?')), $.variable_name),

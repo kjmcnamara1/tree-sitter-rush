@@ -52,7 +52,8 @@ $GREETING = "hello"
 
 (program
   (assignment
-    (global_variable)
+    (global_variable
+      (variable_name))
     (string
       (string_content))))
 
@@ -72,7 +73,8 @@ echo $GREETING ${name} 'raw' "q"
     (expansion
       (variable_name))
     (raw_string)
-    (shell_string)))
+    (shell_string
+      (string_content))))
 
 ==========
 kernel = `uname`.strip
@@ -265,7 +267,9 @@ NVIM_APPNAME=x nvim file
 
 (program
   (command
-    (env_assignment)
+    (env_assignment
+      (env_name)
+      (word))
     (command_name)
     (word)))
 
@@ -429,3 +433,49 @@ attr_reader :x
   (command
     (command_name)
     (word)))
+
+==========
+env vars in strings, assignments and Ruby globals
+==========
+
+echo "hi $USER ${x} cost $5"
+FOO="a $B" BAR=x$C env
+$EDITOR = "nvim"
+puts $stdout
+
+---
+
+(program
+  (command
+    (command_name)
+    (shell_string
+      (string_content)
+      (expansion
+        (variable_name))
+      (string_content)
+      (expansion
+        (variable_name))
+      (string_content)))
+  (command
+    (env_assignment
+      (env_name)
+      (shell_string
+        (string_content)
+        (expansion
+          (variable_name))))
+    (env_assignment
+      (env_name)
+      (word)
+      (expansion
+        (variable_name)))
+    (command_name))
+  (assignment
+    (global_variable
+      (variable_name))
+    (string
+      (string_content)))
+  (call
+    (identifier)
+    (argument_list
+      (global_variable
+        (variable_name)))))

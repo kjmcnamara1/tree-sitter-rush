@@ -1890,6 +1890,40 @@
     }
   },
   {
+    "type": "env_assignment",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "env_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "expansion",
+            "named": true
+          },
+          {
+            "type": "shell_string",
+            "named": true
+          },
+          {
+            "type": "word",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "exception_variable",
     "named": true,
     "fields": {},
@@ -2033,6 +2067,21 @@
     "type": "forward_parameter",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "global_variable",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "hash",
@@ -3316,6 +3365,25 @@
     }
   },
   {
+    "type": "shell_string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expansion",
+          "named": true
+        },
+        {
+          "type": "string_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "singleton_class",
     "named": true,
     "fields": {
@@ -4204,7 +4272,7 @@
     "named": false
   },
   {
-    "type": "env_assignment",
+    "type": "env_name",
     "named": true
   },
   {
@@ -4226,10 +4294,6 @@
   {
     "type": "for",
     "named": false
-  },
-  {
-    "type": "global_variable",
-    "named": true
   },
   {
     "type": "heredoc_beginning",
@@ -4321,10 +4385,6 @@
   },
   {
     "type": "self",
-    "named": true
-  },
-  {
-    "type": "shell_string",
     "named": true
   },
   {

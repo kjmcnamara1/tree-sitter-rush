@@ -6,7 +6,12 @@
 (raw_string) @string
 (expansion "$" @punctuation.special)
 (expansion (variable_name) @variable.builtin)
-(env_assignment) @variable
+
+; Ruby globals rush maps to env vars (`is_env_global` in rush's src/ruby.rs).
+((global_variable "$" @punctuation.special (variable_name) @variable.builtin)
+  (#match? @variable.builtin "^[A-Z][A-Z0-9_]*$")
+  (#not-any-of? @variable.builtin "LOAD_PATH" "LOADED_FEATURES" "PROGRAM_NAME" "DEBUG" "VERBOSE" "FILENAME"))
+(env_name) @variable
 (redirect_operator) @operator
 (pipeline "|" @operator)
 (list operator: _ @operator)
