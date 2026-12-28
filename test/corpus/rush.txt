@@ -67,8 +67,10 @@ echo $GREETING ${name} 'raw' "q"
 (program
   (command
     (command_name)
-    (expansion)
-    (expansion)
+    (expansion
+      (variable_name))
+    (expansion
+      (variable_name))
     (raw_string)
     (shell_string)))
 
@@ -337,7 +339,8 @@ for f in Dir["*.log"]; gzip $f; end
     (do
       (command
         (command_name)
-        (expansion)))))
+        (expansion
+          (variable_name))))))
 
 ==========
 Dir["*.rs"].each { |f| wc -l $f }
@@ -361,7 +364,8 @@ Dir["*.rs"].each { |f| wc -l $f }
         (command
           (command_name)
           (word)
-          (expansion))))))
+          (expansion
+            (variable_name)))))))
 
 ==========
 if File.exist?("Cargo.toml")

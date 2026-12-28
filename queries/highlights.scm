@@ -4,7 +4,8 @@
 (word) @string.special
 (shell_string) @string
 (raw_string) @string
-(expansion) @variable
+(expansion "$" @punctuation.special)
+(expansion (variable_name) @variable.builtin)
 (env_assignment) @variable
 (redirect_operator) @operator
 (pipeline "|" @operator)

@@ -1924,6 +1924,21 @@
     }
   },
   {
+    "type": "expansion",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "variable_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "expression_reference_pattern",
     "named": true,
     "fields": {
@@ -3888,6 +3903,10 @@
     "named": false
   },
   {
+    "type": "$",
+    "named": false
+  },
+  {
     "type": "%",
     "named": false
   },
@@ -4193,10 +4212,6 @@
     "named": true
   },
   {
-    "type": "expansion",
-    "named": true
-  },
-  {
     "type": "false",
     "named": true
   },
@@ -4347,6 +4362,10 @@
   {
     "type": "until",
     "named": false
+  },
+  {
+    "type": "variable_name",
+    "named": true
   },
   {
     "type": "when",

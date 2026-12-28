@@ -65,7 +65,12 @@ export default grammar(ruby, {
 
     raw_string: _ => /'[^']*'/,
 
-    expansion: _ => token(choice(/\$[A-Za-z_][A-Za-z0-9_]*/, /\$\{[^}\n]*\}/, '$?')),
+    expansion: $ => seq('$', choice(
+      $._expansion_name,
+      seq(token.immediate('{'), $._expansion_name, token.immediate('}')),
+    )),
+
+    _expansion_name: $ => alias(token.immediate(choice(/[A-Za-z_][A-Za-z0-9_]*/, '?')), $.variable_name),
 
     redirect: $ => choice(
       // prec 2 so `2>` beats `word` claiming the `2`.
